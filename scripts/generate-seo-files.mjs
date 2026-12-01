@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { SITE_URL } from "../src/config/site.js";
 import { destinoPath } from "../src/utils/destinoSeo.js";
+import { guiaPath } from "../src/utils/guiaSeo.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -49,6 +50,7 @@ const destinosPublicados = destinations.filter((d) => d.publicado !== false);
 const rutasFijas = [
   { loc: "/", changefreq: "weekly", priority: "1.0" },
   { loc: "/destinos", changefreq: "weekly", priority: "0.9" },
+  { loc: "/guias", changefreq: "weekly", priority: "0.8" },
   { loc: "/contacto", changefreq: "monthly", priority: "0.5" },
 ];
 
@@ -58,13 +60,22 @@ const rutasDestinos = destinosPublicados.map((d) => ({
   priority: "0.8",
 }));
 
-const todasLasRutas = [...rutasFijas, ...rutasDestinos];
+// Guías (public/data/guias.json)
+const guias = JSON.parse(readFileSync(join(ROOT, "public/data/guias.json"), "utf-8"));
+const rutasGuias = guias.map((g) => ({
+  loc: guiaPath(g),
+  changefreq: "monthly",
+  priority: "0.7",
+  lastmod: g.actualizado,
+}));
+
+const todasLasRutas = [...rutasFijas, ...rutasDestinos, ...rutasGuias];
 
 const urlEntries = todasLasRutas
   .map(
     (r) => `  <url>
     <loc>${SITE_URL}${r.loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${r.lastmod || today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`
@@ -79,5 +90,5 @@ ${urlEntries}
 
 writeFileSync(SITEMAP_PATH, sitemapXml);
 console.log(
-  `✓ public/sitemap.xml generado con ${todasLasRutas.length} URLs (${rutasFijas.length} fijas + ${rutasDestinos.length} destinos publicados)`
+  `✓ public/sitemap.xml generado con ${todasLasRutas.length} URLs (${rutasFijas.length} fijas + ${rutasDestinos.length} destinos publicados + ${rutasGuias.length} guías)`
 );

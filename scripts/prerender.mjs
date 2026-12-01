@@ -41,6 +41,13 @@ import { ogImage } from "../src/utils/images.js";
 import { PAGINAS } from "../src/config/paginas.js";
 import { parseItinerario, truncar } from "../src/utils/itinerario.js";
 import {
+  guiaPath,
+  guiaSeoTitle,
+  guiaImagen,
+  buildGuiaStructuredData,
+  fechaLarga,
+} from "../src/utils/guiaSeo.js";
+import {
   buildDestinoStructuredData,
   destinoPath,
   destinoSeoTitle,
@@ -83,7 +90,7 @@ const navDestinos = () =>
     )
     .join("")}</ul></nav>`;
 
-const pie = `<footer><p>Exóticos by Lomasturismo · Agencia de viajes en España 255, Lomas de Zamora, Buenos Aires, Argentina · Legajo EVT 13190</p><p><a href="/contacto">Contacto</a> · <a href="https://wa.me/5491164498183">WhatsApp</a></p></footer>`;
+const pie = `<footer><p>Exóticos by Lomasturismo · Agencia de viajes en España 255, Lomas de Zamora, Buenos Aires, Argentina · Legajo EVT 13190</p><p><a href="/destinos">Destinos</a> · <a href="/guias">Guías</a> · <a href="/contacto">Contacto</a> · <a href="https://wa.me/5491164498183">WhatsApp</a></p></footer>`;
 
 function render({ path, title, description, image, type = "website", jsonLd, contenido }) {
   const url = `${SITE_URL}${path}`;
@@ -174,6 +181,9 @@ escribir(
   })
 );
 
+const guiasJson = JSON.parse(readFileSync(join(ROOT, "public/data/guias.json"), "utf-8"));
+const guiasDe = (d) => guiasJson.filter((g) => g.destinoSlug === d.slug);
+
 // --- 2) Una página por destino -----------------------------------------
 for (const d of destinos) {
   const it = parseItinerario(d);
@@ -226,6 +236,11 @@ for (const d of destinos) {
           .map((f) => `<h3>${esc(f.pregunta)}</h3>${parrafos(f.respuesta)}`)
           .join("")}`
       : "",
+    guiasDe(d).length
+      ? `<h2>Antes de viajar</h2><ul>${guiasDe(d)
+          .map((g) => `<li><a href="${guiaPath(g)}">${esc(g.titulo)}</a></li>`)
+          .join("")}</ul>`
+      : "",
     `<p><a href="/contacto">Solicitar cotización</a></p>`,
   ].join("");
 
@@ -241,6 +256,72 @@ for (const d of destinos) {
     })
   );
 }
+
+// --- 3) Guías -------------------------------------------------------------
+const guias = JSON.parse(readFileSync(join(ROOT, "public/data/guias.json"), "utf-8"));
+const todosDestinos = JSON.parse(
+  readFileSync(join(ROOT, "public/data/destinations.json"), "utf-8")
+);
+
+escribir(
+  "guias.html",
+  render({
+    ...PAGINAS.guias,
+    contenido: `<main><h1>Guías para viajar desde Argentina</h1><p>${esc(
+      PAGINAS.guias.description
+    )}</p><ul>${guias
+      .map(
+        (g) =>
+          `<li><h2><a href="${guiaPath(g)}">${esc(g.titulo)}</a></h2><p>${esc(g.bajada)}</p></li>`
+      )
+      .join("")}</ul></main>`,
+  })
+);
+
+for (const g of guias) {
+  const d = todosDestinos.find((x) => x.slug === g.destinoSlug);
+  const cuerpo = [
+    `<h1>${esc(g.titulo)}</h1>`,
+    `<p>${esc(g.bajada)}</p>`,
+    `<p>Actualizado en ${esc(fechaLarga(g.actualizado))}</p>`,
+    ...g.secciones.map(
+      (s) =>
+        `<h2>${esc(s.titulo)}</h2>${(s.parrafos || []).map((p) => `<p>${esc(p)}</p>`).join("")}${lista(
+          s.lista
+        )}`
+    ),
+    g.faq?.length
+      ? `<h2>Preguntas frecuentes</h2>${g.faq
+          .map((f) => `<h3>${esc(f.pregunta)}</h3><p>${esc(f.respuesta)}</p>`)
+          .join("")}`
+      : "",
+    g.fuentes?.length
+      ? `<h2>Fuentes consultadas</h2><ul>${g.fuentes
+          .map((f) => `<li><a href="${esc(f.url)}">${esc(f.nombre)}</a></li>`)
+          .join("")}</ul>`
+      : "",
+    d
+      ? `<p>El viaje: <a href="${destinoPath(d)}">${esc(d.nombre)}</a> · ${esc(d.duracion)} · Desde USD ${esc(
+          d.precio
+        )}</p>`
+      : "",
+  ].join("");
+
+  escribir(
+    `${guiaPath(g).slice(1)}.html`,
+    render({
+      path: guiaPath(g),
+      title: guiaSeoTitle(g),
+      description: truncar(g.seoDescription || g.bajada),
+      image: ogImage(guiaImagen(g, todosDestinos)),
+      type: "article",
+      jsonLd: buildGuiaStructuredData(g, todosDestinos),
+      contenido: `<main><nav><a href="/">Inicio</a> › <a href="/guias">Guías</a></nav><article>${cuerpo}</article></main>`,
+    })
+  );
+}
+
+console.log(`✓ pre-render: ${1 + guias.length} páginas de guías`);
 
 console.log(
   `✓ pre-render: ${3 + destinos.length} páginas con título, descripción y contenido propios`

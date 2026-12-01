@@ -60,6 +60,12 @@ const Navbar = () => {
           Destinos
         </Link>
         <Link
+          to="/guias"
+          className="text-lg font-sans font-semibold py-2 px-6 hover:opacity-70 transition-colors duration-200 text-white"
+        >
+          Guías
+        </Link>
+        <Link
           to="/contacto"
           className="text-lg font-sans font-semibold py-2 px-6 hover:opacity-70 transition-colors duration-200 text-white"
         >
@@ -86,6 +92,13 @@ const Navbar = () => {
               className="text-white text-xl font-bold"
             >
               Destinos
+            </Link>
+            <Link
+              to="/guias"
+              onClick={() => setMenuOpen(false)}
+              className="text-white text-xl font-bold"
+            >
+              Guías
             </Link>
             <Link
               to="/contacto"

@@ -21,6 +21,7 @@ import { setPageStructuredData, clearPageStructuredData } from '../utils/structu
 import { parseItinerario, truncar } from '../utils/itinerario';
 import { buildDestinoStructuredData, destinoPath, destinoSeoTitle } from '../utils/destinoSeo';
 import { SITE_URL, WHATSAPP } from '../config/site';
+import { guiaPath } from '../utils/guiaSeo';
 import Seo from '../components/Seo';
 
 // Página de un destino. La URL ahora usa el "slug" del destino
@@ -36,6 +37,17 @@ const DestinationDetail = () => {
   const [destino, setDestino] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [guias, setGuias] = useState([]);
+
+  // Guías relacionadas con este viaje (public/data/guias.json, campo
+  // destinoSlug). Linkear guía <-> viaje en las dos direcciones ayuda a
+  // Google a entender que las páginas van juntas.
+  useEffect(() => {
+    fetch('/data/guias.json')
+      .then((r) => r.json())
+      .then(setGuias)
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fetchDestino = async () => {
@@ -88,6 +100,7 @@ const DestinationDetail = () => {
   }
 
   const itinerario = parseItinerario(destino);
+  const guiasDelViaje = guias.filter((g) => g.destinoSlug === destino.slug);
   const secciones = [
     itinerario.etapas.length > 0 && { id: 'itinerario', label: 'Itinerario' },
     destino.salidas?.length > 0 && { id: 'salidas', label: 'Salidas y precios' },
@@ -521,6 +534,29 @@ const DestinationDetail = () => {
                       </details>
                     ))}
                   </div>
+                </section>
+              )}
+
+              {/* ANTES DE VIAJAR: guías relacionadas */}
+              {guiasDelViaje.length > 0 && (
+                <section className="scroll-mt-36">
+                  <h3 className="text-2xl font-semibold text-tinta">Antes de viajar</h3>
+                  <ul className="mt-6 space-y-3">
+                    {guiasDelViaje.map((g) => (
+                      <li key={g.slug}>
+                        <Link
+                          to={guiaPath(g)}
+                          className="group flex items-center justify-between gap-4 rounded-sm border border-filete bg-white p-5 transition hover:border-naranja"
+                        >
+                          <span>
+                            <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-naranja-texto">Guía</span>
+                            <span className="mt-1 block font-display text-lg leading-snug text-tinta">{g.titulo}</span>
+                          </span>
+                          <FiArrowRight className="shrink-0 text-tinta transition group-hover:translate-x-1" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
             </div>

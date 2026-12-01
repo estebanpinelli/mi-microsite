@@ -15,6 +15,8 @@ const Home = lazy(() => import("./pages/Home"));
 const Destinations = lazy(() => import("./pages/Destinations"));
 const DestinationDetail = lazy(() => import("./pages/DestinationDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Guias = lazy(() => import("./pages/Guias"));
+const GuiaDetail = lazy(() => import("./pages/GuiaDetail"));
 
 function App() {
   return (
@@ -34,6 +36,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/destinos" element={<Destinations />} />
             <Route path="/destino/:id" element={<DestinationDetail />} />
+            <Route path="/guias" element={<Guias />} />
+            <Route path="/guias/:slug" element={<GuiaDetail />} />
             <Route path="/contacto" element={<Contact />} />
 
             {/* Ruta adicional para manejar IDs malformados */}
