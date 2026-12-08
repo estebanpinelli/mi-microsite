@@ -27,7 +27,7 @@ export const PAGINAS = {
     path: "/guias",
     title: "Guías para viajar desde Argentina | Exóticos",
     description:
-      "Visas, vacunas, documentos y mejor época para viajar a Japón, Sudáfrica, Australia y Nueva Zelanda desde Argentina. Información verificada y actualizada.",
+      "Visas, documentos y mejor época para viajar a Japón, China, Sudáfrica, Australia y Nueva Zelanda desde Argentina. Información verificada y actualizada.",
     image: "/desierto.jpg",
   },
   contacto: {

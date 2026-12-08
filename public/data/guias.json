@@ -62,8 +62,14 @@
             }
         ],
         "fuentes": [
-            { "nombre": "Embajada del Japón en la Argentina", "url": "https://www.ar.emb-japan.go.jp/" },
-            { "nombre": "Cancillería argentina: información para viajar al exterior", "url": "https://www.cancilleria.gob.ar/es/servicios/viajar-al-exterior" }
+            {
+                "nombre": "Embajada del Japón en la Argentina",
+                "url": "https://www.ar.emb-japan.go.jp/"
+            },
+            {
+                "nombre": "Cancillería argentina: información para viajar al exterior",
+                "url": "https://www.cancilleria.gob.ar/es/servicios/viajar-al-exterior"
+            }
         ]
     },
     {
@@ -126,9 +132,18 @@
             }
         ],
         "fuentes": [
-            { "nombre": "Embajada de Sudáfrica en Argentina: fiebre amarilla", "url": "https://www.embajadasudafrica.org.ar/en/fiebre_amarilla.html" },
-            { "nombre": "South African Tourism: requisitos de fiebre amarilla", "url": "https://www.southafrica.net/gl/en/travel/article/yellow-fever-entry-requirements" },
-            { "nombre": "Cancillería argentina: consejos para turistas", "url": "https://cancilleria.gob.ar/es/consejos-para-turistas" }
+            {
+                "nombre": "Embajada de Sudáfrica en Argentina: fiebre amarilla",
+                "url": "https://www.embajadasudafrica.org.ar/en/fiebre_amarilla.html"
+            },
+            {
+                "nombre": "South African Tourism: requisitos de fiebre amarilla",
+                "url": "https://www.southafrica.net/gl/en/travel/article/yellow-fever-entry-requirements"
+            },
+            {
+                "nombre": "Cancillería argentina: consejos para turistas",
+                "url": "https://cancilleria.gob.ar/es/consejos-para-turistas"
+            }
         ]
     },
     {
@@ -191,10 +206,114 @@
             }
         ],
         "fuentes": [
-            { "nombre": "Australia, Home Affairs: Visitor visa (subclase 600)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600" },
-            { "nombre": "Embajada de Nueva Zelanda en Argentina: visas", "url": "https://www.mfat.govt.nz/es/countries-and-regions/americas/argentina/new-zealand-embassy/visas/?l=es_ES" },
-            { "nombre": "Immigration New Zealand: tasa turística IVL", "url": "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/paying-ivl" },
-            { "nombre": "New Zealand Customs: tabla de aranceles de frontera", "url": "https://www.customs.govt.nz/media/elbktvir/schedule-of-fees.pdf" }
+            {
+                "nombre": "Australia, Home Affairs: Visitor visa (subclase 600)",
+                "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
+            },
+            {
+                "nombre": "Embajada de Nueva Zelanda en Argentina: visas",
+                "url": "https://www.mfat.govt.nz/es/countries-and-regions/americas/argentina/new-zealand-embassy/visas/?l=es_ES"
+            },
+            {
+                "nombre": "Immigration New Zealand: tasa turística IVL",
+                "url": "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/paying-ivl"
+            },
+            {
+                "nombre": "New Zealand Customs: tabla de aranceles de frontera",
+                "url": "https://www.customs.govt.nz/media/elbktvir/schedule-of-fees.pdf"
+            }
+        ]
+    },
+    {
+        "slug": "requisitos-viajar-china-desde-argentina",
+        "titulo": "Requisitos para viajar a China desde Argentina",
+        "seoTitle": "Requisitos para viajar a China desde Argentina (2027) | Exóticos",
+        "seoDescription": "¿Necesitás visa para China con pasaporte argentino? La exención de 30 días, vigente hasta 2028, la tarjeta de llegada online, Hong Kong y qué llevar.",
+        "bajada": "Visa, exención de 30 días, tarjeta de llegada, Hong Kong y cómo pagar allá: lo que preguntan todos los pasajeros antes de reservar China, respondido por quienes armamos el viaje.",
+        "actualizado": "2026-12-08",
+        "destinoSlug": "china-beijing-hong-kong",
+        "secciones": [
+            {
+                "titulo": "¿Necesito visa para China con pasaporte argentino?",
+                "parrafos": [
+                    "No, si tu viaje dura hasta 30 días. China permite entrar sin visa a los argentinos con pasaporte ordinario por turismo, negocios, visitas a familiares o amigos y tránsito. En diciembre de 2026 China extendió esta exención hasta el 31 de diciembre de 2028.",
+                    "Los 30 días se cuentan desde el día siguiente a tu llegada. Si pensás quedarte más tiempo, o viajás para trabajar o estudiar, tenés que tramitar la visa correspondiente en el consulado chino antes de salir."
+                ]
+            },
+            {
+                "titulo": "La tarjeta de llegada: se completa online",
+                "parrafos": [
+                    "Aunque no necesites visa, al entrar a China tenés que presentar la tarjeta de llegada (arrival card). Desde noviembre de 2025 se puede completar online antes del viaje, en la web oficial de la Administración Nacional de Inmigración (NIA) o en los miniprogramas de WeChat y Alipay buscando «NIA 12367».",
+                    "Es gratuita. Desconfiá de cualquier página que te cobre por hacerla. Si no llegaste a completarla, en el aeropuerto hay terminales y códigos QR para hacerlo en el momento."
+                ]
+            },
+            {
+                "titulo": "Qué documentos llevar",
+                "lista": [
+                    "Pasaporte argentino vigente, con al menos 6 meses de validez y hojas libres.",
+                    "Pasaje de salida de China (de regreso o hacia otro destino).",
+                    "Reservas de hoteles del recorrido.",
+                    "La tarjeta de llegada completada (online o en el aeropuerto).",
+                    "Seguro de viaje con cobertura médica."
+                ]
+            },
+            {
+                "titulo": "Hong Kong y Macao tienen sus propias reglas",
+                "parrafos": [
+                    "Hong Kong es parte de China pero tiene su propio control migratorio. Los argentinos pueden entrar sin visa hasta 90 días, gracias a un acuerdo propio entre Hong Kong y Argentina.",
+                    "Como en nuestro viaje Hong Kong es la última parada, al salir de China continental para ir a Hong Kong pasás por migraciones otra vez. Eso no consume días extra de tu exención china, porque ya estás saliendo del país."
+                ]
+            },
+            {
+                "titulo": "Pagos, internet y apps: lo que más sorprende",
+                "parrafos": [
+                    "En China casi todo se paga con el celular, a través de Alipay o WeChat Pay. Las dos apps aceptan tarjetas extranjeras y conviene dejarlas configuradas antes de viajar. Llevá también algo de efectivo en yuanes y una tarjeta internacional para hoteles.",
+                    "Google, WhatsApp, Instagram y muchas apps occidentales no funcionan con las redes chinas. La forma más simple de seguir comunicado es comprar una eSIM internacional antes de salir. Te pasamos todas estas recomendaciones antes del viaje."
+                ]
+            },
+            {
+                "titulo": "¿Conviene ir por mi cuenta o con guía privado?",
+                "parrafos": [
+                    "China es segura y tiene una red de trenes rápidos excelente, pero el idioma, los pagos digitales y las reservas de los sitios más visitados (la Ciudad Prohibida pide reserva previa con pasaporte) complican bastante el viaje por libre.",
+                    "En nuestro viaje privado de 16 días, con guía en cada ciudad, eso queda resuelto: Beijing y la Gran Muralla, los Guerreros de Terracota en Xi'an, el crucero por el Yangtsé, Shanghái, Guilin y Hong Kong, con los vuelos desde Argentina incluidos."
+                ]
+            }
+        ],
+        "faq": [
+            {
+                "pregunta": "¿Cuántos días puede quedarse un argentino en China sin visa?",
+                "respuesta": "Hasta 30 días, contados desde el día siguiente a la llegada. La exención rige para pasaportes ordinarios hasta el 31 de diciembre de 2028."
+            },
+            {
+                "pregunta": "¿Hay que hacer algún trámite antes de viajar a China?",
+                "respuesta": "No hace falta visa para estadías de hasta 30 días, pero sí hay que completar la tarjeta de llegada. Se puede hacer online y gratis antes del viaje, o al llegar al aeropuerto."
+            },
+            {
+                "pregunta": "¿Se necesita visa para Hong Kong con pasaporte argentino?",
+                "respuesta": "No. Los argentinos pueden entrar a Hong Kong sin visa por hasta 90 días."
+            },
+            {
+                "pregunta": "¿Qué pasa si me quedo más de 30 días en China?",
+                "respuesta": "Para estadías más largas hay que tramitar una visa antes de viajar. Quedarse más tiempo del permitido sin visa puede traer multas y problemas para volver a entrar."
+            }
+        ],
+        "fuentes": [
+            {
+                "nombre": "Embajada de la República Argentina en China: visas y exenciones",
+                "url": "https://echin.cancilleria.gob.ar/es/visas-y-exenciones"
+            },
+            {
+                "nombre": "Administración Nacional de Inmigración de China: tarjeta de llegada online",
+                "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/"
+            },
+            {
+                "nombre": "Gobierno de Hong Kong: acuerdo de exención de visas con Argentina",
+                "url": "https://www.info.gov.hk/gia/general/brandhk/0114001.htm"
+            },
+            {
+                "nombre": "Cancillería argentina: información para viajar al exterior",
+                "url": "https://www.cancilleria.gob.ar/es/servicios/viajar-al-exterior"
+            }
         ]
     }
 ]
