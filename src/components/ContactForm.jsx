@@ -79,6 +79,14 @@ const ContactForm = () => {
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
 
+      // Evento clave de Analytics: una consulta enviada por el formulario.
+      // "generate_lead" es el nombre que Google recomienda para contactos.
+      window.gtag?.("event", "generate_lead", {
+        form: "contacto",
+        destination: templateParams.destination,
+        passengers: passengersNumber,
+      });
+
       toast.success("✅ Mensaje enviado correctamente");
       setForm(initialForm);
     } catch (error) {
