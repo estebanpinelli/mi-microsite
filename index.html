@@ -77,6 +77,20 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-V0E425F87P');
+
+      // Eventos clave para Analytics: cada clic en un enlace de WhatsApp
+      // (botón flotante, portada, contacto y destinos) o en el email.
+      // Se escucha en todo el documento para no tener que tocar cada botón.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1) {
+          gtag('event', 'click_whatsapp', { page_path: location.pathname });
+        } else if (href.indexOf('mailto:') === 0) {
+          gtag('event', 'click_email', { page_path: location.pathname });
+        }
+      }, true);
     </script>
 
     <!-- Microsoft Clarity -->
