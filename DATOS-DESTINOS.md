@@ -12,6 +12,24 @@ simplemente no aparece en la página. Se pueden ir completando de a poco.
 | `seoTitle` | Título que aparece en Google y en la pestaña. Ideal ≤ 60 caracteres. Conviene que diga "desde Argentina". |
 | `seoDescription` | Texto debajo del título en Google y en la vista previa de WhatsApp. Ideal ≤ 155 caracteres. |
 
+## Región y países (para el filtro de /destinos)
+
+| Campo | Para qué sirve |
+|---|---|
+| `region` | La región del botón de filtro: `"Asia"`, `"Europa"`, `"África"`, `"Oceanía"` o `"América"`. Escribirla siempre igual (con tilde), porque los viajes se agrupan por este texto. Si se usa una región nueva, aparece sola como un botón más, al final. |
+| `paises` | Lista de países del viaje, ej. `["Vietnam", "Camboya"]`. Si la región tiene más de un país, aparecen como botones debajo de la región. También se usan en el buscador. |
+
+```json
+"region": "Asia",
+"paises": ["Vietnam", "Camboya"],
+```
+
+Un destino sin `region` se sigue viendo en "Todos", pero no aparece al filtrar por región.
+
+El filtro queda en la URL, así se puede compartir un link ya filtrado:
+`/destinos?region=asia`, `/destinos?region=asia&pais=japon` o `/destinos?q=alaska`
+(en la URL, sin tildes y con guiones: `nueva-zelanda`).
+
 ## Itinerario
 
 Se arma solo a partir de `descriptivoCompleto`, que ya existe. Dos formatos posibles:

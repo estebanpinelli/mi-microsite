@@ -1,6 +1,8 @@
 [
     {
         "id": 1,
+        "region": "Asia",
+        "paises": ["Japón"],
         "nombre": "Japon, de Tokio a Hiroshima",
         "slug": "japon-tokio-kioto-hiroshima",
         "seoTitle": "Viaje a Japón en grupo reducido desde Argentina | Exóticos",
@@ -60,6 +62,8 @@
     },
     {
         "id": 2,
+        "region": "África",
+        "paises": ["Sudáfrica"],
         "nombre": "Latidos de África: De Ciudad del Cabo al Kruger",
         "slug": "sudafrica-ciudad-del-cabo-kruger",
         "seoTitle": "Viaje a Sudáfrica con safari en Kruger desde Argentina | Exóticos",
@@ -123,6 +127,8 @@
     },
     {
         "id": 3,
+        "region": "Oceanía",
+        "paises": ["Australia", "Nueva Zelanda"],
         "nombre": "Océano Infinito: Australia & Nueva Zelanda",
         "slug": "australia-nueva-zelanda",
         "seoTitle": "Viaje a Australia y Nueva Zelanda desde Argentina | Exóticos",
@@ -185,6 +191,8 @@
     },
     {
         "id": 4,
+        "region": "Europa",
+        "paises": ["Inglaterra", "Escocia", "Irlanda"],
         "nombre": "Leyendas Celtas: Gran Bretaña, Escocia e Irlanda",
         "slug": "inglaterra-escocia-irlanda",
         "seoTitle": "Viaje a Inglaterra, Escocia e Irlanda desde Argentina | Exóticos",
@@ -248,6 +256,8 @@
     },
     {
         "id": 5,
+        "region": "Asia",
+        "paises": ["China"],
         "nombre": "China milenaria entre murallas y dragones",
         "slug": "china-beijing-hong-kong",
         "seoTitle": "Viaje a China privado desde Argentina | Exóticos",
@@ -315,6 +325,8 @@
     },
     {
         "id": 7,
+        "region": "Asia",
+        "paises": ["Filipinas"],
         "nombre": "Filipinas: Paraíso entre Islas",
         "slug": "filipinas-el-nido-coron-siargao",
         "seoTitle": "Viaje a Filipinas desde Argentina: El Nido, Coron, Siargao | Exóticos",
@@ -373,6 +385,8 @@
     },
     {
         "id": 8,
+        "region": "Asia",
+        "paises": ["Vietnam", "Camboya"],
         "nombre": "Vietnam y Camboya: De la Bahía de Halong a Angkor",
         "slug": "vietnam-camboya-halong-angkor",
         "seoTitle": "Viaje a Vietnam y Camboya desde Argentina | Exóticos",
@@ -480,6 +494,8 @@
     },
     {
         "id": 9,
+        "region": "América",
+        "paises": ["Canadá", "Estados Unidos"],
         "nombre": "Canadá y Alaska: Rocosas, Vancouver y Crucero",
         "slug": "canada-rocosas-vancouver-crucero-alaska",
         "seoTitle": "Canadá y crucero por Alaska desde Argentina | Exóticos",
